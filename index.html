@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeviceManager - GPU and System Optimization Tool</title>
+    <style>
+        :root {
+            --primary: #1a6bc4;
+            --primary-dark: #0d4a8c;
+            --dark-bg: #1a1a1a;
+            --dark-card: #2d2d2d;
+            --text-light: #f0f0f0;
+            --text-muted: #aaaaaa;
+            --success: #00cc66;
+            --warning: #ff9900;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .code-block {
+            background-color: #1e1e1e;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(26, 107, 196, 0.1);
+        }
+        
+        .screenshot {
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 2.2rem;
+            color: var(--text-light);
+        }
+        
+        .download-section {
+            text-align: center;
+            padding: 60px 0;
+            background-color: rgba(26, 107, 196, 0.1);
+            border-radius: 10px;
+            margin: 60px 0;
+        }
+        
+        .download-section h2 {
+            margin-bottom: 20px;
+        }
+        
+        .download-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-muted);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .requirements {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 40px 0;
+        }
+        
+        .requirements h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .requirements ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .requirements li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .requirements li:before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: -20px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>DeviceManager</h1>
+            <p>A powerful GPU and system optimization tool for Windows, built with Python and CustomTkinter</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>GPU Restart</h3>
+                <p>Quickly restart your GPU driver without rebooting your system. Fixes display issues and improves performance.</p>
+                <div class="code-block">
+# Restart GPU with keyboard shortcut
+keyboard.send("windows+ctrl+shift+b")
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>FPS Monitor</h3>
+                <p>Real-time FPS monitoring with system resource tracking. Draggable overlay shows CPU and RAM usage.</p>
+                <div class="code-block">
+# Get FPS by comparing screen captures
+fps = get_screen_fps(exclude_window=exclude_area)
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>System Optimizer</h3>
+                <p>Optimize your system with power-saving settings and Windows image cleanup for better performance.</p>
+                <div class="code-block">
+# Set power saver mode
+powercfg /setactive %guid%
+DISM /Online /Cleanup-Image /ScanHealth
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2 class="section-title">How DeviceManager Works</h2>
+            
+            <div class="feature-card">
+                <h3>System Information Display</h3>
+                <p>DeviceManager shows detailed system information including:</p>
+                <ul>
+                    <li>Operating System details</li>
+                    <li>Hardware specifications</li>
+                    <li>GPU information</li>
+                    <li>Python version</li>
+                    <li>Process ID</li>
+                </ul>
+                
+                <div class="code-block">
+System: Windows
+User Name: DESKTOP-ABC123
+Release: 10
+Version: 10.0.19041
+Machine: AMD64
+Processor: Intel64 Family 6 Model 142 Stepping 10
+Python Version: 3.9.0
+GPU: NVIDIA GeForce RTX 3060
+PID: 1234
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <h3>FPS Measurement Technique</h3>
+                <p>The application uses screen capture comparison to estimate FPS:</p>
+                <ul>
+                    <li>Captures screen at regular intervals</li>
+                    <li>Excludes the application window from analysis</li>
+                    <li>Compares frame differences to detect changes</li>
+                    <li>Calculates FPS based on detected changes</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="requirements">
+            <h3>System Requirements</h3>
+            <ul>
+                <li>Windows 10 or later</li>
+                <li>Python 3.7+ installed</li>
+                <li>Required Python packages: customtkinter, GPUtil, psutil, keyboard, numpy, PIL</li>
+                <li>Administrator privileges for system optimization features</li>
+            </ul>
+        </section>
+        
+        <section class="download-section">
+            <h2>Get DeviceManager</h2>
+            <p>Download the complete package including all necessary files and an installer to set up DeviceManager on your system.</p>
+            <a href="https://github.com/eotter-beep/devicemanager/archive/refs/tags/v3.0.0.zip" class="btn">Download Now</a>
+            <a href="https://github.com/eotter-beep/devicemanager" class="btn btn-secondary">View Source Code</a>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>DeviceManager - GPU and System Optimization Tool | Created with Python and CustomTkinter</p>
+            <p>Disclaimer: We test the features before release. Some features require administrator privileges.</p>
+        </div>
+    </footer>
+</body>
+</html>
